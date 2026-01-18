@@ -294,11 +294,9 @@ function endQuiz() {
 
     const percentage = (score / shuffledQuestions.length) * 100;
     if (percentage === 100) {
-        resultMessageEl.textContent = "完璧です！名人・クイーン級！";
+        resultMessageEl.textContent = "満点！合格です。";
     } else if (percentage >= 80) {
         resultMessageEl.textContent = "素晴らしい！もう少しで満点です。";
-    } else if (percentage >= 60) {
-        resultMessageEl.textContent = "合格点です。基本はバッチリ。";
     } else {
         resultMessageEl.textContent = "もう少し復習しましょう！";
     }
