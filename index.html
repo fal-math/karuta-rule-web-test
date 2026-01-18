@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>競技かるた規則テスト</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Sawarabi Mincho for a traditional feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sawarabi+Mincho&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>競技かるた規則テスト</h1>
+            <p>全日本かるた協会 競技規程細則・競技会規程 に基づく</p>
+        </header>
+
+        <main id="app">
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen active">
+                <div class="intro-text">
+                    <p>競技かるたのルールに関する知識をテストします。</p>
+                    <p>準備ができたら「開始」ボタンを押してください。</p>
+                </div>
+                <button id="start-btn" class="btn primary">テストを開始する</button>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div id="quiz-screen" class="screen hidden">
+                <div class="quiz-header">
+                    <span id="question-count">問 1 / 10</span>
+                    <span id="score-display">スコア: 0</span>
+                </div>
+                <div class="question-container">
+                    <h2 id="question-text">ここに問題が表示されます</h2>
+                </div>
+                <div id="options-container" class="options-grid">
+                    <!-- Options will be injected here via JS -->
+                </div>
+                <div id="feedback" class="feedback hidden">
+                    <p id="feedback-text"></p>
+
+                    <div class="explanation-container">
+                        <p class="explanation-label">【解説】</p>
+                        <p id="explanation-text"></p>
+                        <p id="reference-text" class="reference-text"></p>
+                    </div>
+
+                    <button id="next-btn" class="btn secondary">次の問題へ</button>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="screen hidden">
+                <h2>結果発表</h2>
+                <div class="result-content">
+                    <p id="final-score" class="score-large">0 / 0</p>
+                    <p class="verification-subtle">
+                        <span id="timestamp-display"></span> / id:<span id="verification-code-display"></span>
+                    </p>
+                    <p id="result-message">判定中...</p>
+                </div>
+                <button id="restart-btn" class="btn primary">もう一度挑戦する</button>
+            </div>
+        </main>
+
+        <footer>
+            <small>&copy; 2026 Karuta Rules Test App</small>
+        </footer>
+    </div>
+    <script src="utils.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

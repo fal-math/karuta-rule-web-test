@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 500">
+    <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c" />
+        </marker>
+        <!-- Card Definition (48x64) -->
+        <g id="card">
+            <rect width="48" height="64" rx="3" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+            <line x1="10" y1="12" x2="38" y2="12" stroke="#333" stroke-width="1"/>
+            <line x1="10" y1="22" x2="38" y2="22" stroke="#333" stroke-width="1"/>
+            <line x1="10" y1="32" x2="38" y2="32" stroke="#333" stroke-width="1"/>
+            <line x1="15" y1="42" x2="33" y2="42" stroke="#333" stroke-width="1"/>
+        </g>
+    </defs>
+
+    <!-- Background -->
+    <rect width="340" height="500" fill="#fcfaf2"/>
+
+    <!-- Territory Heights: 230px each -->
+    <!-- Opponent Area: y=10 to y=240 -->
+    <rect x="10" y="10" width="320" height="230" fill="none" stroke="#999" stroke-width="2"/>
+    
+    <!-- Self Area: y=260 to y=490 -->
+    <rect x="10" y="260" width="320" height="230" fill="none" stroke="#999" stroke-width="2"/>
+
+    <!-- Center Line y=250 -->
+    <line x1="5" y1="250" x2="335" y2="250" stroke="#999" stroke-width="1" stroke-dasharray="10,5"/>
+
+    <!-- Labels -->
+    <text x="170" y="130" text-anchor="middle" font-weight="bold" font-size="50" fill="#ccc" opacity="0.3" style="font-family: serif;">相手陣</text>
+    <text x="170" y="380" text-anchor="middle" font-weight="bold" font-size="50" fill="#ccc" opacity="0.3" style="font-family: serif;">自陣</text>
+
+    <!-- Cards Placement -->
+
+    <!-- OPPONENT ROW -->
+    <use href="#card" x="25" y="25"/> <use href="#card" x="80" y="25"/>
+    <use href="#card" x="25" y="100"/>
+    <use href="#card" x="25" y="175"/> <use href="#card" x="80" y="175"/>
+
+    <!-- Right Side (For Action) -->
+    <use href="#card" x="215" y="25"/> <use href="#card" x="270" y="25"/>
+    <use href="#card" x="215" y="100"/> <use href="#card" x="270" y="100"/>
+    <!-- Target Slot relative (Opponent Bottom Right): x=270 y=175 -->
+
+    <!-- SELF ROW -->
+    <use href="#card" x="25" y="275"/>
+    <use href="#card" x="25" y="350"/> <use href="#card" x="80" y="350"/>
+    <use href="#card" x="25" y="425"/> <use href="#card" x="80" y="425"/>
+    
+    <!-- Right Side -->
+    <!-- Self Top Right (Action Source): x=270 y=275 -->
+    <use href="#card" x="215" y="275"/>
+    <use href="#card" x="270" y="350"/>
+    <use href="#card" x="215" y="425"/> <use href="#card" x="270" y="425"/>
+
+    
+    <!-- SCENARIO ELEMENTS -->
+
+    <!-- Pushed Out Card = TARGET (Opponent Bottom Right: x=270 y=175) -->
+    <!-- Red Styling -->
+    <!-- R17-Sup: Matches "出札" -->
+    <g transform="translate(270, 175)">
+        <rect width="48" height="64" rx="3" fill="#fff" stroke="#e74c3c" stroke-width="3"/>
+        <text x="24" y="35" text-anchor="middle" font-weight="bold" font-size="16" fill="#e74c3c">出札</text>
+    </g>
+
+    <!-- Touched Card != Target (Self Top Right: x=270 y=275) -->
+    <!-- Blue Styling -->
+    <!-- R17-Sup: Matches "触れた札" -->
+    <g transform="translate(270, 275)">
+        <rect width="48" height="64" rx="3" fill="#fff" stroke="#2980b9" stroke-width="3"/>
+        <text x="24" y="25" text-anchor="middle" font-weight="bold" font-size="12" fill="#2980b9">触れた</text>
+        <text x="24" y="45" text-anchor="middle" font-weight="bold" font-size="12" fill="#2980b9">札</text>
+    </g>
+
+
+    <!-- ACTION ARROWS & HAND -->
+
+    <!-- Hand Circle (Below Self Card) -->
+    <circle cx="294" cy="370" r="15" fill="#2980b9" opacity="0.3"/>
+    
+    <!-- Push Arrow -->
+    <path d="M 294, 350 L 294, 335" stroke="#2980b9" stroke-width="4" marker-end="url(#arrowhead)"/>
+
+    <!-- Movement Line (Self Card Moving Forward) -->
+    <line x1="294" y1="275" x2="294" y2="255" stroke="#2980b9" stroke-width="2" stroke-dasharray="3,3"/>
+
+    <!-- Opponent Card Flying Out -->
+    <!-- Start from Top of Card (y=175) -> Curve Right-Up -->
+    <path d="M 294, 175 Q 305, 120 330, 90" stroke="#e74c3c" stroke-width="3" stroke-dasharray="0" fill="none" marker-end="url(#arrowhead)"/>
+    
+    <!-- Text "枠外へ" -->
+    <text x="310" y="80" font-size="14" fill="#e74c3c" font-weight="bold">枠外へ</text>
+
+</svg>

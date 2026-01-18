@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+    <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c" />
+        </marker>
+        <!-- Card Definition (36x50) -->
+        <g id="card">
+            <rect width="36" height="50" rx="2" fill="#fff" stroke="#333" stroke-width="2"/>
+            <line x1="8" y1="10" x2="28" y2="10" stroke="#aaa" stroke-width="1"/>
+            <line x1="8" y1="18" x2="28" y2="18" stroke="#aaa" stroke-width="1"/>
+            <line x1="8" y1="26" x2="28" y2="26" stroke="#aaa" stroke-width="1"/>
+            <line x1="12" y1="34" x2="24" y2="34" stroke="#aaa" stroke-width="1"/>
+        </g>
+    </defs>
+
+    <!-- Background -->
+    <rect width="320" height="220" fill="#fcfaf2"/>
+
+    <!-- Competition Line (Boundary) -->
+    <line x1="50" y1="20" x2="50" y2="200" stroke="#999" stroke-width="4"/>
+    <text x="80" y="210" text-anchor="middle" font-size="12" fill="#999" font-weight="bold">競技線</text>
+
+    <!-- Cards Row -->
+    <g transform="translate(0, 80)">
+        
+        <!-- Target Card (At Edge) -->
+        <g transform="translate(60, 0)">
+             <rect width="36" height="50" rx="2" fill="#fff" stroke="#e74c3c" stroke-width="3"/>
+             <text x="18" y="30" text-anchor="middle" font-weight="bold" font-size="14" fill="#e74c3c">出札</text>
+        </g>
+
+        <!-- Other Cards -->
+        <use href="#card" x="110" y="0"/>
+        <use href="#card" x="160" y="0"/>
+        <use href="#card" x="210" y="0"/>
+        <use href="#card" x="260" y="0"/>
+    </g>
+
+    <!-- Hands / Touches (Global Y = 150) -->
+    
+    <!-- Self: Touching C2 (x=110) -->
+    <g transform="translate(128, 150)">
+        <!-- Touch Point: Relative y=-35 creates Global y=115 (Inside card) -->
+        <circle cx="0" cy="-35" r="5" fill="#2980b9"/> 
+        
+        <!-- Push Arrow (Above Hand) -->
+        <path d="M 0, -20 L -20, -20" stroke="#2980b9" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+        <!-- Hand Circle -->
+        <circle cx="0" cy="15" r="15" fill="#2980b9" opacity="0.3"/>
+        <!-- Removed text "Hand" -->
+
+        <!-- Label "自分" -->
+        <text x="0" y="50" text-anchor="middle" font-size="14" fill="#2980b9" font-weight="bold">自分</text>
+    </g>
+
+    <!-- Opponent: Touching C4 (x=210) -->
+    <g transform="translate(228, 150)">
+        <!-- Touch Point -->
+        <circle cx="0" cy="-35" r="5" fill="#e67e22"/> 
+        
+        <!-- Push Arrow -->
+        <path d="M 0, -20 L -20, -20" stroke="#e67e22" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+        <!-- Hand Circle -->
+        <circle cx="0" cy="15" r="15" fill="#e67e22" opacity="0.3"/>
+        <!-- Removed text "Hand" -->
+
+        <!-- Label "相手" -->
+        <text x="0" y="50" text-anchor="middle" font-size="14" fill="#e67e22" font-weight="bold">相手</text>
+    </g>
+
+</svg>

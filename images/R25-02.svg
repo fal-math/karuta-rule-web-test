@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 500">
+    <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#e74c3c" />
+        </marker>
+        <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#2980b9" />
+        </marker>
+        <!-- Card Definition (48x64) -->
+        <g id="card">
+            <rect width="48" height="64" rx="3" fill="#fff" stroke="#2e7d32" stroke-width="2"/>
+            <line x1="10" y1="12" x2="38" y2="12" stroke="#333" stroke-width="1"/>
+            <line x1="10" y1="22" x2="38" y2="22" stroke="#333" stroke-width="1"/>
+            <line x1="10" y1="32" x2="38" y2="32" stroke="#333" stroke-width="1"/>
+            <line x1="15" y1="42" x2="33" y2="42" stroke="#333" stroke-width="1"/>
+        </g>
+    </defs>
+
+    <!-- Background -->
+    <rect width="340" height="500" fill="#fcfaf2"/>
+
+    <!-- Territory Heights -->
+    <!-- Opponent Area: y=10 to y=240 -->
+    <rect x="10" y="10" width="320" height="230" fill="none" stroke="#999" stroke-width="2"/>
+    
+    <!-- Self Area: y=260 to y=490 -->
+    <rect x="10" y="260" width="320" height="230" fill="none" stroke="#999" stroke-width="2"/>
+
+    <!-- Center Line y=250 -->
+    <line x1="5" y1="250" x2="335" y2="250" stroke="#999" stroke-width="1" stroke-dasharray="10,5"/>
+
+    <!-- Labels -->
+    <text x="170" y="130" text-anchor="middle" font-weight="bold" font-size="50" fill="#ccc" opacity="0.3" style="font-family: serif;">相手陣</text>
+    <text x="170" y="380" text-anchor="middle" font-weight="bold" font-size="50" fill="#ccc" opacity="0.3" style="font-family: serif;">自陣</text>
+
+    <!-- Cards Placement -->
+    
+    <!-- OPPONENT ROW (Contains Target at Top Right) -->
+    <!-- Top Row: x=25, x=80, x=215, x=270(Target) -->
+    <use href="#card" x="25" y="25"/> <use href="#card" x="80" y="25"/>
+    <use href="#card" x="215" y="25"/> 
+    <!-- Target Slot x=270 y=25 is handled in Scenario Elements -->
+
+    <!-- Middle Row -->
+    <use href="#card" x="25" y="100"/>
+    <use href="#card" x="215" y="100"/> <use href="#card" x="270" y="100"/>
+    
+    <!-- Bottom Row -->
+    <use href="#card" x="25" y="175"/> <use href="#card" x="80" y="175"/>
+    <!-- Note: Original had x=270 y=175 as slot, but that's now empty or normal card? Let's put a normal card there -->
+    <use href="#card" x="215" y="175"/> <use href="#card" x="270" y="175"/>
+
+
+    <!-- SELF ROW (Contains False Touch at Bottom Left) -->
+    <!-- Top Row -->
+    <use href="#card" x="25" y="275"/>
+    <use href="#card" x="215" y="275"/> <use href="#card" x="270" y="275"/>
+    
+    <!-- Middle Row -->
+    <use href="#card" x="25" y="350"/> <use href="#card" x="80" y="350"/>
+    <use href="#card" x="270" y="350"/>
+
+    <!-- Bottom Row -->
+    <!-- Slot x=25 y=425 is False Touch -->
+    <use href="#card" x="80" y="425"/>
+    <use href="#card" x="215" y="425"/> <use href="#card" x="270" y="425"/>
+
+    
+    <!-- SCENARIO ELEMENTS -->
+
+    <!-- 1. Top Event: Self Takes Target (Opponent Top Right: x=270 y=25) -->
+    <g transform="translate(270, 25)">
+        <rect width="48" height="64" rx="3" fill="#fff" stroke="#e74c3c" stroke-width="3"/>
+        <text x="24" y="25" text-anchor="middle" font-weight="bold" font-size="16" fill="#e74c3c">出札</text>
+        
+        <!-- Self Hand (Blue) Inside Card -->
+        <circle cx="24" cy="45" r="12" fill="#2980b9" opacity="0.6"/>
+        <text x="24" y="50" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">自分</text>
+    </g>
+
+
+    <!-- 2. Bottom Event: Opponent Otetsuki (Self Bottom Left: x=25 y=425) -->
+    <g transform="translate(25, 425)">
+        <rect width="48" height="64" rx="3" fill="#fff" stroke="#2980b9" stroke-width="3"/>
+        <text x="24" y="25" text-anchor="middle" font-weight="bold" font-size="14" fill="#2980b9">お手つき</text>
+        
+        <!-- Opponent Hand (Orange) Inside/Touching Card -->
+        <!-- User said "Opponent touches it". Let's put it overlapping -->
+        <circle cx="24" cy="45" r="12" fill="#e67e22" opacity="0.6"/>
+        <text x="24" y="50" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">相手</text>
+    </g>
+
+</svg>

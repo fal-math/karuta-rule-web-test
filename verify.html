@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スコア検証ツール</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background-color: #f0f0f0;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.5rem;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #2f3e46;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1a2327;
+        }
+
+        #result-area {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #eee;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .code {
+            font-family: monospace;
+            font-size: 2rem;
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: bold;
+            color: #b7282e;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>スコア検証ツール</h1>
+        <p>スクショに記載されている情報（スコア・日時）から、正しい検証コードを算出します。</p>
+
+        <div class="form-group">
+            <label>スコア</label>
+            <input type="number" id="input-score" placeholder="例: 0">
+        </div>
+
+        <div class="form-group">
+            <label>完了日時 (YYYY/MM/DD HH:MM)</label>
+            <input type="text" id="input-time" placeholder="例: 2026/01/17 23:30">
+        </div>
+
+        <button id="calc-btn">検証コードを算出</button>
+
+        <div id="result-area">
+            <p style="text-align: center; margin-top: 0;">正しいコード</p>
+            <div id="code-display" class="code"></div>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script>
+        document.getElementById('calc-btn').addEventListener('click', () => {
+            const score = document.getElementById('input-score').value;
+            const time = document.getElementById('input-time').value.trim();
+
+            if (score === "" || time === "") {
+                alert("スコアと日時を入力してください");
+                return;
+            }
+
+            const code = generateVerificationCode(score, time);
+
+            const resultArea = document.getElementById('result-area');
+            const codeDisplay = document.getElementById('code-display');
+
+            resultArea.style.display = 'block';
+            codeDisplay.textContent = code;
+        });
+    </script>
+</body>
+
+</html>

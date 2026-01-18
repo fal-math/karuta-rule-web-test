@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>クイズデータ確認用一覧</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #fcfaf2;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            border-bottom: 2px solid #b7282e;
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #2f3e46;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .id-col {
+            width: 80px;
+            font-weight: bold;
+        }
+
+        .q-col {
+            width: 30%;
+        }
+
+        .opt-col {
+            width: 25%;
+        }
+
+        .exp-col {
+            width: 30%;
+        }
+
+        .correct-opt {
+            color: #2e7d32;
+            font-weight: bold;
+            background-color: #e8f5e9;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .wrong-opt {
+            color: #666;
+        }
+
+        .ref-text {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.85em;
+            color: #888;
+            font-style: italic;
+        }
+
+        .img-preview {
+            max-width: 150px;
+            max-height: 150px;
+            border: 1px solid #ddd;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .no-shuffle {
+            display: inline-block;
+            background: #ffecb3;
+            color: #8d6e63;
+            font-size: 0.7em;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>クイズデータ確認一覧</h1>
+    <p>全 <span id="total-count">0</span> 問の登録データを表示しています。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>問題文 / 画像</th>
+                <th>選択肢 (緑字=正解)</th>
+                <th>解説 / 根拠</th>
+                <th>ID</th>
+            </tr>
+        </thead>
+        <tbody id="data-body">
+            <!-- Data will be inserted here -->
+        </tbody>
+    </table>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('quiz-data.json');
+                const data = await response.json();
+
+                document.getElementById('total-count').textContent = data.length;
+                const tbody = document.getElementById('data-body');
+
+                data.forEach(item => {
+                    const tr = document.createElement('tr');
+
+                    // ID Column
+                    let idHtml = item.id;
+                    if (item.noShuffle) {
+                        idHtml += '<br><span class="no-shuffle">選択肢順序固定</span>';
+                    }
+
+                    // Question Column
+                    let qHtml = item.question;
+                    if (item.imageUrl) {
+                        qHtml += `<br><a href="${item.imageUrl}" target="_blank"><img src="${item.imageUrl}" class="img-preview" alt="Diagram"></a>`;
+                    }
+
+                    // Options Column
+                    let optHtml = '<ul style="padding-left: 20px; margin:0;">';
+                    item.options.forEach((opt, idx) => {
+                        let isCorrect = false;
+                        if (Array.isArray(item.correct)) {
+                            isCorrect = item.correct.includes(idx);
+                        } else {
+                            isCorrect = idx === item.correct;
+                        }
+                        const cls = isCorrect ? 'correct-opt' : 'wrong-opt';
+                        optHtml += `<li class="${cls}">${opt}</li>`;
+                    });
+                    optHtml += '</ul>';
+
+                    // Explanation Column
+                    const refHtml = item.reference ? `<span class="ref-text">出典: ${item.reference}</span>` : '';
+                    const expHtml = `<div>${item.explanation || ''}</div>${refHtml}`;
+
+                    tr.innerHTML = `
+                        <td class="q-col">${qHtml}</td>
+                        <td class="opt-col">${optHtml}</td>
+                        <td class="exp-col">${expHtml}</td>
+                        <td class="id-col">${idHtml}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+            } catch (err) {
+                console.error(err);
+                document.body.innerHTML += `<p style="color:red">データの読み込みに失敗しました: ${err.message}</p>`;
+            }
+        });
+    </script>
+</body>
+
+</html>
